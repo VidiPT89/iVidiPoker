@@ -17,13 +17,12 @@ struct CanvasBackground: View {
 }
 struct Panel: ViewModifier {
     @Environment(\.colorScheme) private var scheme
-    var padding:CGFloat=24
     func body(content:Content) -> some View {
-        content.padding(padding).background(scheme == .dark ? Color.white.opacity(0.045):Color.white.opacity(0.8),in:RoundedRectangle(cornerRadius:24))
+        content.padding(24).background(scheme == .dark ? Color.white.opacity(0.045):Color.white.opacity(0.8),in:RoundedRectangle(cornerRadius:24))
             .overlay(RoundedRectangle(cornerRadius:24).strokeBorder(.primary.opacity(0.08)))
     }
 }
-extension View { func panel(_ padding:CGFloat=24) -> some View { modifier(Panel(padding:padding)) } }
+extension View { func panel() -> some View { modifier(Panel()) } }
 struct GoldButton: ButtonStyle {
     var secondary=false
     @Environment(\.isEnabled) private var enabled

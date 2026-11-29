@@ -3,8 +3,5 @@ build/
 DerivedData/
 *.xcuserstate
 xcuserdata/
-Config/Local.xcconfig
-server/dist/
-node_modules/
 *.log
-server/.wrangler/
+Config/Local.xcconfig

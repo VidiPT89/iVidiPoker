@@ -24,9 +24,6 @@ targets:
     platform: iOS
     deploymentTarget: "17.0"
     sources: [iVidiPoker]
-    configFiles:
-      Debug: Config/Defaults.xcconfig
-      Release: Config/Defaults.xcconfig
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1,2"
@@ -39,9 +36,6 @@ targets:
     platform: macOS
     deploymentTarget: "14.0"
     sources: [iVidiPoker]
-    configFiles:
-      Debug: Config/Defaults.xcconfig
-      Release: Config/Defaults.xcconfig
     settings:
       base:
         INFOPLIST_KEY_NSHumanReadableCopyright: Developed by David Arsénio Martins

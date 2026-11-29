@@ -17,6 +17,7 @@
 		6C90404F18E42564FAEFD98F /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D2CD9D18392D394E75FC3C /* Design.swift */; };
 		71F6C7A95A66DDF483CBBF0E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D78BE54C7F7FA3C681087D5C /* PrivacyInfo.xcprivacy */; };
 		777864929ED450DBAAF1FB93 /* LobbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDA196A6F05E392BA25DDECF /* LobbyView.swift */; };
+		77C8D42CE2838C6B8E7BA2A6 /* Chips.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0765E6FC269AF1EA01ADC15F /* Chips.swift */; };
 		8CD3B7D074FF18E15DFCE918 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BA7C1A1406E8F2EECCB21EBB /* Assets.xcassets */; };
 		94409FFCDE1C505B0CF4894C /* TableStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80D3511B9F2B92BD0E18BEB6 /* TableStore.swift */; };
 		A455282F84727323E5182DC0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D78BE54C7F7FA3C681087D5C /* PrivacyInfo.xcprivacy */; };
@@ -27,9 +28,11 @@
 		D798F329DC603ED0594938CC /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D2CD9D18392D394E75FC3C /* Design.swift */; };
 		D8A4FB6589261D7B31BC3CA4 /* iVidiPokerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DBBCC1CE221857C5F1CE312 /* iVidiPokerApp.swift */; };
 		E2A33F6AC5E0EE02A946F59C /* PokerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B613AE60012173A8B7A5F387 /* PokerEngine.swift */; };
+		F9F36662858DF19738AF106C /* Chips.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0765E6FC269AF1EA01ADC15F /* Chips.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0765E6FC269AF1EA01ADC15F /* Chips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Chips.swift; sourceTree = "<group>"; };
 		1F8602E20F1EAF391795E616 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		27D2CD9D18392D394E75FC3C /* Design.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design.swift; sourceTree = "<group>"; };
 		4D8F28616C9AC435AA245619 /* iVidiPoker-iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "iVidiPoker-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -39,7 +42,6 @@
 		8DF003A85D4E78E6DB95CAE9 /* TableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableView.swift; sourceTree = "<group>"; };
 		AE6AD8C9346CFE856D27F5D4 /* iVidiPoker-macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "iVidiPoker-macOS.entitlements"; sourceTree = "<group>"; };
 		B0A9B96C9A5E3B2220CD278C /* iVidiPoker-macOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "iVidiPoker-macOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		B2179CC3B9F38FE835F97F44 /* Defaults.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Defaults.xcconfig; sourceTree = "<group>"; };
 		B613AE60012173A8B7A5F387 /* PokerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokerEngine.swift; sourceTree = "<group>"; };
 		BA7C1A1406E8F2EECCB21EBB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D78BE54C7F7FA3C681087D5C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -89,18 +91,9 @@
 			path = iVidiPoker;
 			sourceTree = "<group>";
 		};
-		C4C10EFC947EC98286217BF9 /* Config */ = {
-			isa = PBXGroup;
-			children = (
-				B2179CC3B9F38FE835F97F44 /* Defaults.xcconfig */,
-			);
-			path = Config;
-			sourceTree = "<group>";
-		};
 		E8664D5BCE4FA9AF241D068E = {
 			isa = PBXGroup;
 			children = (
-				C4C10EFC947EC98286217BF9 /* Config */,
 				C43A8882392DA9F22C95E22F /* iVidiPoker */,
 				8E047B26888E3FC679F85C87 /* Products */,
 			);
@@ -109,6 +102,7 @@
 		EA449A8838582270E1D5A7A3 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				0765E6FC269AF1EA01ADC15F /* Chips.swift */,
 				27D2CD9D18392D394E75FC3C /* Design.swift */,
 				EDA196A6F05E392BA25DDECF /* LobbyView.swift */,
 				E0B32611EBEEE3EDB0289F47 /* SettingsView.swift */,
@@ -221,6 +215,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				77C8D42CE2838C6B8E7BA2A6 /* Chips.swift in Sources */,
 				6C90404F18E42564FAEFD98F /* Design.swift in Sources */,
 				777864929ED450DBAAF1FB93 /* LobbyView.swift in Sources */,
 				4C6F5B8B5B44E09DCD9F471B /* Models.swift in Sources */,
@@ -236,6 +231,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F9F36662858DF19738AF106C /* Chips.swift in Sources */,
 				D798F329DC603ED0594938CC /* Design.swift in Sources */,
 				D5091203A2E9C3BC04CE5296 /* LobbyView.swift in Sources */,
 				26F29ADC3573469E66D414D0 /* Models.swift in Sources */,
@@ -393,7 +389,6 @@
 		};
 		86FB0FCE7F6D2FB719E25F99 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = B2179CC3B9F38FE835F97F44 /* Defaults.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "iVidiPoker/Resources/iVidiPoker-iOS.entitlements";
@@ -413,7 +408,6 @@
 		};
 		A5409337A7E52963ECE7CECD /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = B2179CC3B9F38FE835F97F44 /* Defaults.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "iVidiPoker/Resources/iVidiPoker-iOS.entitlements";
@@ -433,7 +427,6 @@
 		};
 		D36BAB1074021DC1EFE97965 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = B2179CC3B9F38FE835F97F44 /* Defaults.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "iVidiPoker/Resources/iVidiPoker-macOS.entitlements";
@@ -450,7 +443,6 @@
 		};
 		F08B77E0623FDD77148D3421 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = B2179CC3B9F38FE835F97F44 /* Defaults.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "iVidiPoker/Resources/iVidiPoker-macOS.entitlements";

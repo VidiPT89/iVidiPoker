@@ -62,16 +62,6 @@ struct CardFace: View {
             .accessibilityLabel(card.spokenName(language:preferences.language))
     }
 }
-struct CardFan: View {
-    var body: some View {
-        ZStack {
-            Ellipse().fill(Brand.amber.opacity(0.16)).frame(width:240,height:90).blur(radius:30).offset(y:70)
-            CardFace(card:.init(rank:13,suit:0),width:100).rotationEffect(.degrees(-20)).offset(x:-62,y:12)
-            CardFace(card:.init(rank:14,suit:1),width:100).rotationEffect(.degrees(-4)).offset(x:0,y:-4)
-            CardFace(card:.init(rank:14,suit:0),width:100).rotationEffect(.degrees(15)).offset(x:64,y:9)
-        }.frame(height:190).accessibilityHidden(true)
-    }
-}
 struct CreditLinks: View {
     var body: some View {
         VStack(spacing:8) {

@@ -1,6 +1,6 @@
 import Foundation
 
-/// The Texas Hold'em rules, running on the device. Ported from server/poker.js and server/bot.js.
+/// The Texas Hold'em rules, running on the device.
 struct GameError: Error, Equatable { let code: String }
 private func demand(_ condition: Bool, _ code: String) throws { if !condition { throw GameError(code: code) } }
 
@@ -54,10 +54,8 @@ struct RoomPlayer: Codable {
 
 struct Room: Codable {
     static let botDelay = 1.5
-    var code = "TREINO"
     var host: String
     var players: [RoomPlayer]
-    var practice = true
     var phase = "waiting"
     var board: [PlayingCard] = []
     var shoe: [PlayingCard] = []
@@ -107,7 +105,8 @@ struct Room: Codable {
     mutating func start(_ id: String, now: Double = Date().timeIntervalSince1970) throws {
         try demand(host == id, "host_only")
         try demand(betweenHands, "hand_in_progress")
-        if practice { for i in players.indices where players[i].bot && players[i].stack == 0 { players[i].stack = 2000 } }
+        // Computer players who ran out of chips sit back down with a fresh stack.
+        for i in players.indices where players[i].bot && players[i].stack == 0 { players[i].stack = 2000 }
         try demand(players.filter { $0.stack > 0 }.count >= 2, "need_players")
         shoe = Room.deck(); board = []; winners = []; refunds = []; showdownRevealed = false; log = []; hand += 1; version += 1
         currentBet = 20; minRaise = 20; phase = "preflop"
@@ -208,7 +207,7 @@ struct Room: Codable {
         advance(now: now)
     }
     mutating func rebuy(_ id: String) throws {
-        try demand(betweenHands, "finish_hand_first")
+        try demand(betweenHands, "hand_in_progress")
         guard let i = players.firstIndex(where: { $0.id == id }) else { throw GameError(code: "not_at_table") }
         try demand(players[i].stack == 0, "chips_remaining")
         players[i].stack = 2000; version += 1
@@ -218,7 +217,7 @@ struct Room: Codable {
         let category = (me?.cards.count == 2 && board.count >= 3) ? HandRank.category(HandRank.best(me!.cards + board)) : -1
         let canRaise = actor >= 0 && players[actor].id == id && me.map { bettingReopened($0) && $0.bet + $0.stack > currentBet } == true
             && players.contains { $0.id != id && canAct($0) }
-        return PokerTable(code: code, host: host, practice: practice, phase: phase, board: board, dealer: dealer, actor: actor,
+        return PokerTable(phase: phase, board: board, dealer: dealer, actor: actor,
             currentBet: currentBet, minRaise: minRaise, hand: hand, version: version, winners: winners, refunds: refunds, log: log,
             deadline: deadline * 1000, pot: phase == "showdown" ? 0 : players.reduce(0) { $0 + $1.total }, canRaise: canRaise,
             handCategory: category,
@@ -227,8 +226,9 @@ struct Room: Codable {
     }
     /// True when the computer player on turn should move.
     func due(now: Double) -> Bool { actor >= 0 && players[actor].bot && now >= deadline }
-    mutating func tick(now: Double = Date().timeIntervalSince1970, random: () -> Double = { Double.random(in: 0..<1) }) throws -> Bool {
-        guard due(now: now) else { return false }
+    /// Lets the computer player on turn move. `early` lets a caller with a faster pace move before the deadline.
+    mutating func tick(now: Double = Date().timeIntervalSince1970, early: Double = 0, random: () -> Double = { Double.random(in: 0..<1) }) throws -> Bool {
+        guard due(now: now + early) else { return false }
         let p = players[actor]
         let decision = Bot.choose(view: snapshot(for: p.id), id: p.id, random: random)
         try act(p.id, decision.action, amount: decision.amount, version: version, now: now)
@@ -275,5 +275,56 @@ enum Bot {
             return ("raise", min(maximum, view.currentBet + increment))
         }
         return (call == 0 ? "check" : "call", 0)
+    }
+}
+
+/// Monte Carlo estimate of how often a hand wins against the opponents still in it.
+enum Equity {
+    /// Share of the pot won on average (0...1), counting split pots as fractions.
+    static func estimate(hole: [PlayingCard], board: [PlayingCard], opponents: Int, iterations: Int = 1500) -> Double {
+        guard hole.count == 2, board.count <= 5 else { return 0 }
+        guard opponents > 0 else { return 1 }
+        let known = Set((hole + board).map { $0.rank * 4 + $0.suit })
+        let rest = (0..<52).map { PlayingCard(rank: $0 % 13 + 2, suit: $0 / 13) }.filter { !known.contains($0.rank * 4 + $0.suit) }
+        var generator = SystemRandomNumberGenerator()
+        let needed = opponents * 2 + (5 - board.count)
+        var won = 0.0
+        for _ in 0..<iterations {
+            var deck = rest
+            // Only the cards needed are drawn: a partial shuffle of the front of the deck.
+            for i in 0..<needed { deck.swapAt(i, Int.random(in: i..<deck.count, using: &generator)) }
+            let fullBoard = board + deck[(opponents * 2)..<needed]
+            let mine = HandRank.best(hole + fullBoard)
+            var ties = 1, beaten = false
+            for o in 0..<opponents {
+                let theirs = HandRank.best([deck[o * 2], deck[o * 2 + 1]] + fullBoard)
+                if theirs > mine { beaten = true; break }
+                if theirs == mine { ties += 1 }
+            }
+            if !beaten { won += 1 / Double(ties) }
+        }
+        return won / Double(iterations)
+    }
+}
+
+/// The person's results across hands, kept on the device.
+struct PlayerStats: Codable, Equatable {
+    var handsPlayed = 0
+    var handsWon = 0
+    var biggestPot = 0
+    var bestCategory = -1
+    var winRate: Double { handsPlayed == 0 ? 0 : Double(handsWon) / Double(handsPlayed) }
+    /// Counts a hand once, when it reaches the showdown.
+    mutating func record(before: Room?, after: Room, player id: String) {
+        guard before?.phase != "showdown", after.phase == "showdown",
+              let me = after.players.first(where: { $0.id == id }), me.cards.count == 2 else { return }
+        handsPlayed += 1
+        if let win = after.winners.first(where: { $0.id == id }) {
+            handsWon += 1
+            biggestPot = max(biggestPot, win.amount)
+        }
+        if !me.folded && after.board.count >= 3 {
+            bestCategory = max(bestCategory, HandRank.category(HandRank.best(me.cards + after.board)))
+        }
     }
 }

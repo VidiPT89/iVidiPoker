@@ -27,9 +27,6 @@ struct Refund: Codable { let id: String; let amount: Int }
 struct Winner: Codable { let id: String; let amount: Int; let category: Int }
 struct TableEvent: Codable { let name: String; let action: String; let amount: Int }
 struct PokerTable: Codable {
-    let code: String
-    let host: String
-    let practice: Bool
     let phase: String
     let board: [PlayingCard]
     let dealer: Int
@@ -90,28 +87,9 @@ struct PokerTable: Codable {
         switch code {
         case "stale_state": return text("A mesa mudou. Confirma a jogada e tenta novamente.", "The table changed. Check your action and try again.")
         case "need_players": return text("São necessários pelo menos dois jogadores com fichas.", "At least two players with chips are needed.")
-        case "finish_hand_first": return text("Termina esta mão antes de sair.", "Finish this hand before leaving.")
-        case "table_not_found", "not_found": return text("Mesa não encontrada. Confirma o código.", "Table not found. Check the code.")
-        case "hand_in_progress": return text("A mão já começou. Aguarda pela próxima.", "The hand has started. Wait for the next one.")
-        case "table_full": return text("Esta mesa já tem seis jogadores.", "This table already has six players.")
-        case "authentication_required": return text("A sessão terminou. Entra novamente.", "Your session expired. Sign in again.")
-        case "too_many_requests": return text("Demasiadas tentativas. Aguarda um minuto.", "Too many attempts. Wait a minute.")
-        case "deletion_unavailable": return text("A eliminação de conta está indisponível. Contacta ividi.dev@gmail.com.", "Account deletion is unavailable. Contact ividi.dev@gmail.com.")
-        case "invalid_credentials", "invalid_grant": return text("Verifica o email e a palavra-passe.", "Check your email and password.")
-        case "email_not_confirmed": return text("Confirma primeiro o email que recebeste.", "Confirm the email you received first.")
-        case "weak_password": return text("Usa uma palavra-passe com pelo menos 8 caracteres.", "Use a password with at least 8 characters.")
-        case "cancelled": return text("Início de sessão cancelado.", "Sign-in cancelled.")
+        case "finish_hand_first", "hand_in_progress": return text("Termina esta mão primeiro.", "Finish this hand first.")
         case "raise_too_small", "invalid_raise": return text("Escolhe um aumento válido ou aposta todas as fichas.", "Choose a valid raise or go all-in.")
         case "not_your_turn": return text("Aguarda pela tua vez.", "Wait for your turn.")
-        case "already_at_table": return text("Já estás sentado noutra mesa. Sai dela primeiro.", "You are already seated at another table. Leave it first.")
-        case "private_practice": return text("As mesas de treino são individuais.", "Practice tables are single-player.")
-        case "table_busy", "account_busy": return text("A mesa está a ser atualizada. Tenta daqui a pouco.", "The table is being updated. Try again shortly.")
-        case "deletion_failed": return text("Não foi possível eliminar a conta. Tenta novamente.", "Your account could not be deleted. Try again.")
-        case "user_already_exists", "email_exists": return text("Já existe uma conta com este email. Entra ou recupera a palavra-passe.", "An account with this email already exists. Sign in or reset your password.")
-        case "email_address_invalid", "validation_failed": return text("Confirma que o email está correto.", "Check that the email address is correct.")
-        case "otp_expired": return text("O código expirou ou está incorreto. Pede um novo.", "The code is invalid or has expired. Request a new one.")
-        case "same_password": return text("Escolhe uma palavra-passe diferente da anterior.", "Choose a password different from your previous one.")
-        case "over_email_send_rate_limit", "over_request_rate_limit": return text("Demasiados pedidos. Aguarda alguns minutos.", "Too many requests. Wait a few minutes.")
         default: return text("Essa jogada não é possível agora.", "That move is not possible right now.")
         }
     }

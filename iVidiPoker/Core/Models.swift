@@ -88,10 +88,9 @@ struct PokerTable: Codable {
     }
     func error(_ code: String) -> String {
         switch code {
-        case "not_configured": return text("O serviço online ainda não está configurado nesta versão.", "Online services have not been configured in this build.")
         case "stale_state": return text("A mesa mudou. Confirma a jogada e tenta novamente.", "The table changed. Check your action and try again.")
         case "need_players": return text("São necessários pelo menos dois jogadores com fichas.", "At least two players with chips are needed.")
-        case "finish_hand_first": return text("Termina esta mão antes de sair ou eliminar a conta.", "Finish this hand before leaving or deleting your account.")
+        case "finish_hand_first": return text("Termina esta mão antes de sair.", "Finish this hand before leaving.")
         case "table_not_found", "not_found": return text("Mesa não encontrada. Confirma o código.", "Table not found. Check the code.")
         case "hand_in_progress": return text("A mão já começou. Aguarda pela próxima.", "The hand has started. Wait for the next one.")
         case "table_full": return text("Esta mesa já tem seis jogadores.", "This table already has six players.")
@@ -113,21 +112,7 @@ struct PokerTable: Codable {
         case "otp_expired": return text("O código expirou ou está incorreto. Pede um novo.", "The code is invalid or has expired. Request a new one.")
         case "same_password": return text("Escolhe uma palavra-passe diferente da anterior.", "Choose a password different from your previous one.")
         case "over_email_send_rate_limit", "over_request_rate_limit": return text("Demasiados pedidos. Aguarda alguns minutos.", "Too many requests. Wait a few minutes.")
-        default: return text("Não foi possível concluir. Verifica a ligação e tenta novamente.", "Could not complete the request. Check your connection and try again.")
+        default: return text("Essa jogada não é possível agora.", "That move is not possible right now.")
         }
     }
-}
-struct ServiceError: Error {
-    let code: String
-}
-enum AppConfiguration {
-    static func value(_ key: String) -> String { Bundle.main.object(forInfoDictionaryKey: key) as? String ?? "" }
-    static var authURL: String { value("SupabaseURL").trimmingCharacters(in:CharacterSet(charactersIn:"/ \n")) }
-    static var apiURL: String { value("PokerAPIURL").trimmingCharacters(in:CharacterSet(charactersIn:"/ \n")) }
-    static var key: String { value("SupabaseAnonKey") }
-    static func validHTTPS(_ value: String) -> Bool {
-        guard let url=URLComponents(string:value) else {return false}
-        return url.scheme=="https" && !(url.host ?? "").isEmpty && url.user==nil && url.password==nil && url.query==nil && url.fragment==nil
-    }
-    static var ready: Bool { validHTTPS(authURL) && validHTTPS(apiURL) && !key.isEmpty }
 }

@@ -7,12 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0077FF823A35CD7510CC120A /* Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41FE8CC07496FCDEE81AB9F8 /* Account.swift */; };
+		086CDA69FB60A2AD87FEFA4B /* PokerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B613AE60012173A8B7A5F387 /* PokerEngine.swift */; };
 		26F29ADC3573469E66D414D0 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F8602E20F1EAF391795E616 /* Models.swift */; };
 		3801038292FA7DEE76319336 /* iVidiPokerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DBBCC1CE221857C5F1CE312 /* iVidiPokerApp.swift */; };
 		4315601264DDC2AC0AEF8F13 /* TableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DF003A85D4E78E6DB95CAE9 /* TableView.swift */; };
 		43A9EF769012E2131045B467 /* TableStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80D3511B9F2B92BD0E18BEB6 /* TableStore.swift */; };
-		45CFB9484E107DA2A4705481 /* Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41FE8CC07496FCDEE81AB9F8 /* Account.swift */; };
 		4C6F5B8B5B44E09DCD9F471B /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F8602E20F1EAF391795E616 /* Models.swift */; };
 		515A2937A5F24B80FB2F4352 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0B32611EBEEE3EDB0289F47 /* SettingsView.swift */; };
 		6C90404F18E42564FAEFD98F /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D2CD9D18392D394E75FC3C /* Design.swift */; };
@@ -21,29 +20,27 @@
 		8CD3B7D074FF18E15DFCE918 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BA7C1A1406E8F2EECCB21EBB /* Assets.xcassets */; };
 		94409FFCDE1C505B0CF4894C /* TableStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80D3511B9F2B92BD0E18BEB6 /* TableStore.swift */; };
 		A455282F84727323E5182DC0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D78BE54C7F7FA3C681087D5C /* PrivacyInfo.xcprivacy */; };
-		A9823F802714C54AF4217E5A /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76C1C76CA8E1B7B9C51892AC /* AuthView.swift */; };
 		B4FA5E3B7C2CD8FA526BE115 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BA7C1A1406E8F2EECCB21EBB /* Assets.xcassets */; };
 		C2B15A96C5D23F7EA406B6D3 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0B32611EBEEE3EDB0289F47 /* SettingsView.swift */; };
 		D5091203A2E9C3BC04CE5296 /* LobbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDA196A6F05E392BA25DDECF /* LobbyView.swift */; };
 		D639666EBDCCBC4891580CF6 /* TableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DF003A85D4E78E6DB95CAE9 /* TableView.swift */; };
 		D798F329DC603ED0594938CC /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D2CD9D18392D394E75FC3C /* Design.swift */; };
 		D8A4FB6589261D7B31BC3CA4 /* iVidiPokerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DBBCC1CE221857C5F1CE312 /* iVidiPokerApp.swift */; };
-		E4BF0CEBE5E741EFE16B04B2 /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76C1C76CA8E1B7B9C51892AC /* AuthView.swift */; };
+		E2A33F6AC5E0EE02A946F59C /* PokerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B613AE60012173A8B7A5F387 /* PokerEngine.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		1F8602E20F1EAF391795E616 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		27D2CD9D18392D394E75FC3C /* Design.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design.swift; sourceTree = "<group>"; };
-		41FE8CC07496FCDEE81AB9F8 /* Account.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Account.swift; sourceTree = "<group>"; };
 		4D8F28616C9AC435AA245619 /* iVidiPoker-iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "iVidiPoker-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		5DBBCC1CE221857C5F1CE312 /* iVidiPokerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iVidiPokerApp.swift; sourceTree = "<group>"; };
 		716D449C8430027F21AC7F50 /* iVidiPoker-iOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "iVidiPoker-iOS.entitlements"; sourceTree = "<group>"; };
-		76C1C76CA8E1B7B9C51892AC /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
 		80D3511B9F2B92BD0E18BEB6 /* TableStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableStore.swift; sourceTree = "<group>"; };
 		8DF003A85D4E78E6DB95CAE9 /* TableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableView.swift; sourceTree = "<group>"; };
 		AE6AD8C9346CFE856D27F5D4 /* iVidiPoker-macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "iVidiPoker-macOS.entitlements"; sourceTree = "<group>"; };
 		B0A9B96C9A5E3B2220CD278C /* iVidiPoker-macOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "iVidiPoker-macOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B2179CC3B9F38FE835F97F44 /* Defaults.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Defaults.xcconfig; sourceTree = "<group>"; };
+		B613AE60012173A8B7A5F387 /* PokerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokerEngine.swift; sourceTree = "<group>"; };
 		BA7C1A1406E8F2EECCB21EBB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D78BE54C7F7FA3C681087D5C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		E0B32611EBEEE3EDB0289F47 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -74,8 +71,8 @@
 		B4E873EAB1DEA05E7B45D98F /* Core */ = {
 			isa = PBXGroup;
 			children = (
-				41FE8CC07496FCDEE81AB9F8 /* Account.swift */,
 				1F8602E20F1EAF391795E616 /* Models.swift */,
+				B613AE60012173A8B7A5F387 /* PokerEngine.swift */,
 				80D3511B9F2B92BD0E18BEB6 /* TableStore.swift */,
 			);
 			path = Core;
@@ -112,7 +109,6 @@
 		EA449A8838582270E1D5A7A3 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				76C1C76CA8E1B7B9C51892AC /* AuthView.swift */,
 				27D2CD9D18392D394E75FC3C /* Design.swift */,
 				EDA196A6F05E392BA25DDECF /* LobbyView.swift */,
 				E0B32611EBEEE3EDB0289F47 /* SettingsView.swift */,
@@ -225,11 +221,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				45CFB9484E107DA2A4705481 /* Account.swift in Sources */,
-				E4BF0CEBE5E741EFE16B04B2 /* AuthView.swift in Sources */,
 				6C90404F18E42564FAEFD98F /* Design.swift in Sources */,
 				777864929ED450DBAAF1FB93 /* LobbyView.swift in Sources */,
 				4C6F5B8B5B44E09DCD9F471B /* Models.swift in Sources */,
+				086CDA69FB60A2AD87FEFA4B /* PokerEngine.swift in Sources */,
 				C2B15A96C5D23F7EA406B6D3 /* SettingsView.swift in Sources */,
 				94409FFCDE1C505B0CF4894C /* TableStore.swift in Sources */,
 				D639666EBDCCBC4891580CF6 /* TableView.swift in Sources */,
@@ -241,11 +236,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0077FF823A35CD7510CC120A /* Account.swift in Sources */,
-				A9823F802714C54AF4217E5A /* AuthView.swift in Sources */,
 				D798F329DC603ED0594938CC /* Design.swift in Sources */,
 				D5091203A2E9C3BC04CE5296 /* LobbyView.swift in Sources */,
 				26F29ADC3573469E66D414D0 /* Models.swift in Sources */,
+				E2A33F6AC5E0EE02A946F59C /* PokerEngine.swift in Sources */,
 				515A2937A5F24B80FB2F4352 /* SettingsView.swift in Sources */,
 				43A9EF769012E2131045B467 /* TableStore.swift in Sources */,
 				4315601264DDC2AC0AEF8F13 /* TableView.swift in Sources */,
@@ -292,7 +286,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = S769436W24;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -312,7 +306,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = iVidiPoker;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.card-games";
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.ividi.iVidiPoker;
@@ -359,7 +353,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = S769436W24;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -385,7 +379,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = iVidiPoker;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.card-games";
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

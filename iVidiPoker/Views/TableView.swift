@@ -3,14 +3,13 @@ import SwiftUI
 struct TableView: View {
     let table:PokerTable
     @EnvironmentObject private var preferences:Preferences
-    @EnvironmentObject private var account:Account
     @EnvironmentObject private var store:TableStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var raiseAmount=40.0
     @State private var confirmLeave=false
     @State private var confirmFold=false
-    private var me:Seat? {table.players.first{$0.id==account.userID}}
-    private var myTurn:Bool {table.players.indices.contains(table.actor) && table.players[table.actor].id==account.userID}
+    private var me:Seat? {table.players.first{$0.id==TableStore.playerID}}
+    private var myTurn:Bool {table.players.indices.contains(table.actor) && table.players[table.actor].id==TableStore.playerID}
     private var call:Int {max(0,table.currentBet-(me?.bet ?? 0))}
     private var betTitle:String {table.currentBet==0 ? preferences.text("Apostar ","Bet "):preferences.text("Aumentar ","Raise ")}
     private var maxRaise:Int {(me?.stack ?? 0)+(me?.bet ?? 0)}
@@ -61,10 +60,7 @@ struct TableView: View {
         HStack(alignment:.top) {
             VStack(alignment:.leading,spacing:7) {
                 Text(table.practice ? preferences.text("MESA DE TREINO","PRACTICE TABLE"):preferences.text("MESA PRIVADA","PRIVATE TABLE")).font(.caption.weight(.bold)).tracking(2).foregroundStyle(Brand.amber)
-                HStack(spacing:10) {
-                    Text(table.code).font(.system(.title2,design:.monospaced,weight:.semibold)).textSelection(.enabled)
-                    if !table.practice {ShareLink(item:table.code) {Image(systemName:"square.and.arrow.up")}.accessibilityLabel(preferences.text("Partilhar código","Share code"))}
-                }
+                Text(preferences.text("\(table.players.count-1) adversários","\(table.players.count-1) opponents")).font(.system(.title2,design:.serif))
             }
             Spacer()
             Button {confirmLeave=true} label:{Image(systemName:"rectangle.portrait.and.arrow.right").frame(width:44,height:44)}
@@ -82,7 +78,7 @@ struct TableView: View {
                     if index==table.dealer {Text("D").font(.system(size:9,weight:.black)).padding(3).background(.white,in:Circle()).foregroundStyle(.black).offset(x:3,y:3)}
                 }
                 VStack(alignment:.leading,spacing:3) {
-                    Text(seat.id==account.userID ? preferences.text("Tu","You"):seat.name).font(.subheadline.weight(.semibold)).lineLimit(1)
+                    Text(seat.id==TableStore.playerID ? preferences.text("Tu","You"):seat.name).font(.subheadline.weight(.semibold)).lineLimit(1)
                     Text(seat.folded ? preferences.text("Fora desta mão","Folded"):seat.stack==0 && !table.betweenHands ? "All-in":seat.bot ? preferences.text("Computador","Computer"):preferences.text("Jogador","Player")).font(.caption2).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.75)
                 }
                 Spacer(minLength:0)
@@ -172,7 +168,7 @@ struct TableView: View {
                 Text(table.practice ? preferences.text("Os teus adversários estão prontos.","Your opponents are ready."):preferences.text("Partilha o código e espera pelos teus amigos.","Share the code and wait for your friends.")).font(.subheadline).foregroundStyle(.secondary)
             }
             if me?.stack==0 {Button(preferences.text("Receber 2 000 fichas","Get 2,000 chips")) {Task {await store.command("rebuy")}}.buttonStyle(GoldButton(secondary:true))}
-            if table.host==account.userID {
+            if table.host==TableStore.playerID {
                 Button {Task {await store.command("start")}} label:{Label(table.phase=="waiting" ? preferences.text("Dar as cartas","Deal cards"):preferences.text("Próxima mão","Next hand"),systemImage:"suit.spade.fill")}
                     .buttonStyle(GoldButton()).disabled((!table.practice && table.players.filter{$0.stack>0}.count<2) || (me?.stack==0) || store.busy)
             } else {Text(preferences.text("O anfitrião inicia a próxima mão.","The host starts the next hand.")).font(.caption).foregroundStyle(.secondary)}
@@ -183,8 +179,8 @@ struct TableView: View {
             HStack {
                 Text(myTurn ? preferences.text("A decisão é tua.","Your move."):preferences.text("A aguardar jogada…","Waiting for a move…")).font(.subheadline.bold())
                 Spacer()
-                TimelineView(.periodic(from:.now,by:1)) {context in
-                    Text("\(max(0,Int(ceil(table.deadline/1000-context.date.timeIntervalSince1970))))s").font(.system(.caption,design:.monospaced)).foregroundStyle(.secondary)
+                if !myTurn, table.players.indices.contains(table.actor) {
+                    Text(preferences.text("\(table.players[table.actor].name) está a pensar…","\(table.players[table.actor].name) is thinking…")).font(.caption).foregroundStyle(.secondary)
                 }
             }
             if myTurn {

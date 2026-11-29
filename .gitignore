@@ -5,3 +5,5 @@ DerivedData/
 xcuserdata/
 *.log
 Config/Local.xcconfig
+# Leftovers from the old server, kept out of Git
+server/

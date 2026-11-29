@@ -6,37 +6,24 @@ struct DuelView: View {
     @EnvironmentObject private var store: DuelStore
     var body: some View {
         GeometryReader { proxy in
-            ScrollView { content(card: Self.cardWidth(for: proxy.size)) }
-        }
-    }
-
-    /// Card width that fits five cards across and the board, market and hand down the screen.
-    static func cardWidth(for size: CGSize) -> CGFloat {
-        let width: CGFloat = min(size.width, 1000)
-        let byWidth: CGFloat = (width - 118) / 7.2
-        let byHeight: CGFloat = (size.height - 420) / 4.8
-        return min(110, max(44, min(byWidth, byHeight)))
-    }
-
-    private func content(card: CGFloat) -> some View {
-        VStack(spacing: 14) {
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 20) { header.fixedSize(); scoreboard }
-                VStack(spacing: 14) { header; scoreboard }
+            let width = min(proxy.size.width, 1000)
+            let card = min(110, max(44, min((width - 48 - 7 * 10) / 7.2, (proxy.size.height - 420) / 4.8)))
+            ScrollView {
+                VStack(spacing: 14) {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 20) { header.fixedSize(); scoreboard }
+                        VStack(spacing: 14) { header; scoreboard }
+                    }
+                    boardPanel(card: card)
+                    switch game.state {
+                    case .drafting:
+                        marketPanel(card: card)
+                        handPanel(card: card * 1.1)
+                    case .roundOver, .gameOver:
+                        resultsPanel(card: card * 0.8)
+                    }
+                }.padding(.horizontal, 20).padding(.vertical, 14).frame(maxWidth: 1000).frame(maxWidth: .infinity)
             }
-            boardPanel(card: card)
-            stagePanels(card: card)
-        }
-        .padding(.horizontal, 20).padding(.vertical, 14)
-        .frame(maxWidth: 1000).frame(maxWidth: .infinity)
-    }
-
-    @ViewBuilder private func stagePanels(card: CGFloat) -> some View {
-        if game.state == .drafting {
-            marketPanel(card: card)
-            handPanel(card: card * 1.1)
-        } else {
-            resultsPanel(card: card * 0.8)
         }
     }
 

@@ -71,6 +71,8 @@ struct Room: Codable {
     var log: [TableEvent] = []
     /// Seconds since 1970 when the computer player on turn answers; 0 while a person is on turn.
     var deadline: Double = 0
+    /// Board size when everyone was all-in and the rest of the board was dealt at once; nil otherwise. Optional so older saves still open.
+    var runoutFrom: Int? = nil
 
     init(host: String, name: String, bots: [String]) {
         self.host = host
@@ -108,7 +110,7 @@ struct Room: Codable {
         // Computer players who ran out of chips sit back down with a fresh stack.
         for i in players.indices where players[i].bot && players[i].stack == 0 { players[i].stack = 2000 }
         try demand(players.filter { $0.stack > 0 }.count >= 2, "need_players")
-        shoe = Room.deck(); board = []; winners = []; refunds = []; showdownRevealed = false; log = []; hand += 1; version += 1
+        shoe = Room.deck(); board = []; winners = []; refunds = []; showdownRevealed = false; runoutFrom = nil; log = []; hand += 1; version += 1
         currentBet = 20; minRaise = 20; phase = "preflop"
         for i in players.indices { players[i].cards = []; players[i].bet = 0; players[i].total = 0; players[i].folded = players[i].stack == 0; players[i].actedAt = nil }
         dealer = next(dealer) { !$0.folded }
@@ -162,6 +164,7 @@ struct Room: Codable {
         let able = players.filter(canAct)
         // A sole non-all-in player only acts if there is an outstanding call.
         if able.count <= 1 && able.allSatisfy({ $0.bet >= currentBet }) {
+            if board.count < 5 { runoutFrom = board.count }
             while board.count < 5 { reveal() }
             settle(now: now); return
         }
@@ -220,7 +223,7 @@ struct Room: Codable {
         return PokerTable(phase: phase, board: board, dealer: dealer, actor: actor,
             currentBet: currentBet, minRaise: minRaise, hand: hand, version: version, winners: winners, refunds: refunds, log: log,
             deadline: deadline * 1000, pot: phase == "showdown" ? 0 : players.reduce(0) { $0 + $1.total }, canRaise: canRaise,
-            handCategory: category,
+            handCategory: category, runoutFrom: runoutFrom ?? 5,
             players: players.map { p in Seat(id: p.id, name: p.name, stack: p.stack, bet: p.bet, folded: p.folded, bot: p.bot,
                 cards: p.id == id || (phase == "showdown" && !p.folded && showdownRevealed) ? p.cards : []) })
     }

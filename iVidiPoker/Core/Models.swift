@@ -43,6 +43,8 @@ struct PokerTable: Codable {
     let canRaise: Bool
     /// Category of your own best hand once the flop is out, otherwise -1.
     let handCategory: Int
+    /// Board size when the rest of the board was dealt at once because everyone was all-in; 5 when it was not.
+    let runoutFrom: Int
     let players: [Seat]
     var betweenHands: Bool { phase == "waiting" || phase == "showdown" }
     func suggestedRaise(for player: Seat, fraction: Double) -> Int {

@@ -97,6 +97,9 @@ import Foundation
         try allIn.act("1", "raise", amount: 200, version: allIn.version, now: 0)
         try allIn.act("2", "call", amount: 0, version: allIn.version, now: 0)
         check(allIn.phase == "showdown" && allIn.board.count == 5 && chips(allIn) == 600, "All-in runout")
+        check(allIn.snapshot(for: "a").runoutFrom == 0, "A preflop all-in runs out the whole board")
+        var normal = table(); try normal.start("a", now: 0)
+        check(normal.snapshot(for: "a").runoutFrom == 5, "No runout in a normal hand")
 
         // Main and side pots, with the uncalled excess returned separately.
         var pots = table()
@@ -150,7 +153,7 @@ import Foundation
         // Computer opponents.
         func view(_ hole: [PlayingCard], board: [PlayingCard] = [], currentBet: Int = 20, pot: Int = 60, canRaise: Bool = true, stack: Int = 1000) -> PokerTable {
             PokerTable(phase: "flop", board: board, dealer: 0, actor: 0, currentBet: currentBet, minRaise: 20, hand: 1, version: 1, winners: [], refunds: [], log: [],
-                       deadline: 0, pot: pot, canRaise: canRaise, handCategory: -1, players: [Seat(id: "bot", name: "Bot", stack: stack, bet: 0, folded: false, bot: true, cards: hole)])
+                       deadline: 0, pot: pot, canRaise: canRaise, handCategory: -1, runoutFrom: 5, players: [Seat(id: "bot", name: "Bot", stack: stack, bet: 0, folded: false, bot: true, cards: hole)])
         }
         let low = { 0.2 }
         let aces = cards("As Ah"), weak = cards("2s 7h")
@@ -243,7 +246,7 @@ import Foundation
         let restored = try JSONDecoder().decode(Room.self, from: JSONEncoder().encode(three))
         check(restored.version == three.version && restored.players.map(\.cards) == three.players.map(\.cards), "Saved table restores")
         var legacy = try JSONSerialization.jsonObject(with: JSONEncoder().encode(three)) as! [String: Any]
-        legacy["code"] = "TREINO"; legacy["practice"] = true
+        legacy["code"] = "TREINO"; legacy["practice"] = true; legacy["runoutFrom"] = nil
         check((try? JSONDecoder().decode(Room.self, from: JSONSerialization.data(withJSONObject: legacy))) != nil, "Older saved tables still open")
 
         check(PlayingCard(rank: 14, suit: 1).spokenName(language: "pt") == "Ás de copas", "Portuguese card accessibility")
